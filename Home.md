@@ -1,3 +1,6 @@
+#### Example
+![example-tree](https://cloud.githubusercontent.com/assets/12269563/12541772/61bd286e-c35e-11e5-856f-14a17c9796b0.gif)
+
 #### Add/Remove Child
 ![add-remove](https://cloud.githubusercontent.com/assets/12269563/12541344/611d9ff6-c359-11e5-866c-6539cd7a5f35.gif)
 
