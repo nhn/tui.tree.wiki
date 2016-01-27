@@ -17,3 +17,20 @@ tree.disableFeature(name);
 #### Inline-editing
 
 #### Drag&Drop
+
+#### Example
+```js
+tree
+ .enableFeature('Selectable')
+ .enableFeature('Editable', {
+     enableClassName: tree.classNames.textClass,
+     dateKey: 'text',
+     inputClassName: 'myInput'
+ })
+ .enableFeature('Draggable', {
+     useHelper: true,
+     helperPos: {x: 5, y: 2},
+     rejectedTagNames: ['UL', 'INPUT', 'BUTTON'],
+     rejectedClassNames: ['elementHavingSomeClassIsNotDraggable', 'myClass']
+ });
+```
