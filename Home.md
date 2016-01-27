@@ -1,7 +1,7 @@
 #### Index
 - [Tutorial](Tree-Tutorial)
 - [Enable Features](Enable-Features)
-- [한글 가이드](한글-가이드)
+- [한글 가이드](트리-컴포넌트-적용방법)
 
 #### Example
 ![example-tree](https://cloud.githubusercontent.com/assets/12269563/12541772/61bd286e-c35e-11e5-856f-14a17c9796b0.gif)
