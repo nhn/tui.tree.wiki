@@ -23,7 +23,7 @@ tree.on('select', function(nodeId) {
 ```
 
 #### Inline-editing
-* Options `(Name: Type - Description)`
+* Options
   * eiditableClassName: `string` Class name of editable elements in tree
   * dataKey: `string` Key name of node data to set value
   * inputClassName: `string` Class name of input element
