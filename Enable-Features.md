@@ -13,8 +13,20 @@ tree.disableFeature(name);
 ```
 
 #### Selection
+* No options
+* It fires "select" event with nodeId
+```js
+tree.enableFeature('Selectable');
+tree.on('select', function(nodeId) {
+    console.log(nodeId);
+});
+```
 
 #### Inline-editing
+* options
+** eiditableClassName: string - Class name of editable elements in tree
+** dataKey: string - Key of node data to set value
+** inputClassName: string - Classname of input element
 
 #### Drag&Drop
 
