@@ -6,26 +6,55 @@
 ...
 ```
 
-### Create flicking component
-
-You can create rolling component with next options.
+### Parameters
 
 | Name  | Feature   |
 |-------|-----------|
-| id | A id for tree root element |
-| data | A data to be used on tree |
-| options | The options |
-| options.modelOption | A inner option for model |
-| options.template | A markup set to make element |
-| options.openSet | A class name and button label to open state |
-| options.closeSet | A class name and button label to close state |
-| options.selectClass | A class name to selected node |
-| options.valueClass | A class name that for selected zone |
-| options.inputClass | A class name for input element |
-| options.subtreeClass |  A class name for sub tree |
-| options.depthLabels | A default label  each depth's nodes |
-| options.helperPos | A related position for helper object |
+| data | Tree node data |
+| options | Tree options. Reference the [default options](#default-options). |
+| options.rootElement | Tree root element |
+| options.nodeIdPrefix | Default id-prefix of tree-node |
+| options.nodeDefaultState | Default state of tree-node |
+| options.template | Markup set to make tree-node element (internal, leaf) |
+| options.stateLabels | Toggle button state label |
+| options.classNames | Class names for tree |
 
+### Default Options
+```js
+
+{
+    rootElement: document.createElement('UL'),
+    nodeIdPrefix: 'tui-tree-node-'
+    nodeDefaultState: 'closed',
+    stateLabels: {
+        opened: '-',
+        closed: '+'
+    },
+    classNames: {
+        openedClass: 'tui-tree-opened',
+        closedClass: 'tui-tree-closed',
+        selectedClass: 'tui-tree-selected',
+        subtreeClass: 'tui-tree-subtree',
+        toggleBtnClass: 'tui-tree-toggleBtn',
+        textClass: 'tui-tree-text',
+        iuputClass: 'tui-tree-input'
+    },
+    template: {
+        internalNode:
+        '<li id="{{id}}" class="tui-tree-node {{stateClass}}" data-node-id="{{id}}">' +
+            '<button type="button" class="{{toggleBtnClass}}">{{stateLabel}}</button>' +
+            '<span class="{{textClass}}">{{text}}</span>' +
+            '<ul class="{{subtreeClass}}">{{children}}</ul>' +
+        '</li>',
+        leafNode:
+        '<li id="{{id}}" class="tui-tree-node tui-tree-leaf" data-node-id="{{id}}">' +
+            '<span class="{{textClass}}">{{text}}</span>' +
+        '</li>'
+    }
+}
+```
+
+### Example
 
 ```html
 <div class="treeWrap" style="position:relative; border:1px solid #eaeaea;">
@@ -34,55 +63,39 @@ You can create rolling component with next options.
 ```
 
 ```javascript
-var tree = new ne.component.Tree('treeRoot1', data, {
-    modelOption: {defaultState: 'open'},
-    template: {
-        EDGE_NODE: '<li class="edge {{State}}">' +
-                    '<button type="button">{{StateLabel}}</button>' +
-                    '<span id="{{NodeID}}" class="depth{{Depth}} {{ValueClass}}">{{Title}}</span><em>{{DepthLabel}}</em>' +
-                    '<ul class="{{Subtree}}" style="display:{{Display}}">{{Children}}</ul>' +
-                '</li>',
-        LEAP_NODE: '<li class="leap">' +
-                    '<span id="{{NodeID}}" class="depth{{Depth}} {{ValueClass}}">{{Title}}</span><em>{{DepthLabel}}</em>' +
-                '</li>'
-    },
-    openSet: ['open', '+'],
-    closeSet : ['close', '-'],
-    selectClass : 'selected',
-    valueClass: 'values',
-    inputClass: 'edit',
-    subtreeClass: 'subtree',
-    useDrag: true,
-    useHelper: true,
-    helperPos : {
-        x: 10,
-        y: -10
-    },
-    depthLabels: ['층', '열', '구역', '블록']
+var data = [
+    {text: 'rootA', children: [
+        {text: 'root-1A'},
+        {text: 'root-1B'},
+        {text: 'root-1C'},
+        {text: 'root-1D'},
+        {text: 'root-2A', children: [
+            {text:'sub_1A', children:[
+                {text:'sub_sub_1A'}
+            ]},
+            {text:'sub_2A'}
+        ]},
+        {text: 'root-2B'},
+        {text: 'root-2C'},
+        {text: 'root-2D'},
+        {text: 'root-3A', children: [
+            {text:'sub3_a'},
+            {text:'sub3_b'}
+        ]},
+        {text: 'root-3B'},
+        {text: 'root-3C'},
+        {text: 'root-3D'}
+    ]},
+    {text: 'rootB', children: [
+        {text:'B_sub1'},
+        {text:'B_sub2'},
+        {text:'b'}
+    ]}
+];
+
+var tree1 = new tui.component.Tree(data, {
+    rootElement: document.getElementById('treeRoot'),
+    nodeDefaultState: 'opened'
 });
 ```
-
-You can create tree instance with this code.
-
-### Attach custom event
-
-* 'select' custom event run your callback with selected node value
-
-```javascript
-t.model.on('select', function(object) {
-    document.getElementById('selectValue').value = object.value;
-});
-```
-
-* 'rename' custom event run your callback with renamed node
-
-```javascript
-t.model.on('rename', function(object) {
-    document.getElementById('selectValue').value = object.value + '노드 이름 변경';
-    return true;
-});
-```
-
-### Notice
-* The data have to be hierarchy data.
 
