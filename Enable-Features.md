@@ -24,9 +24,9 @@ tree.on('select', function(nodeId) {
 
 #### Inline-editing
 * options
-** eiditableClassName: string - Class name of editable elements in tree
-** dataKey: string - Key of node data to set value
-** inputClassName: string - Classname of input element
+  * eiditableClassName: string - Class name of editable elements in tree
+  * dataKey: string - Key of node data to set value
+  * inputClassName: string - Classname of input element
 
 #### Drag&Drop
 
