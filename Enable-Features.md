@@ -23,14 +23,35 @@ tree.on('select', function(nodeId) {
 ```
 
 #### Inline-editing
-* options
-  * eiditableClassName: string - Class name of editable elements in tree
-  * dataKey: string - Key of node data to set value
-  * inputClassName: string - Classname of input element
+* Options `(Name: Type - Description)`
+  * eiditableClassName: `string` Class name of editable elements in tree
+  * dataKey: `string` Key name of node data to set value
+  * inputClassName: `string` Class name of input element
 
+```js
+tree.enableFeature('Editable', {
+    enableClassName: tree.classNames.textClass,
+    dataKey: 'text',
+    inputClassName: 'myInputClass'
+});
+```
 #### Drag&Drop
+* Options
+  * useHelper: `boolean` Flag for Using helper (guide element)
+  * helperPos: `{x: number, y: number}` Helper position based on mouse pointer
+  * rejectedTagNames: `Array.<string>` No draggable tag names
+  * rejectedClassNames: `Array.<string>` No draggable class names
 
-#### Example
+```js
+tree.enableFeature('Draggable', {
+    useHelper: true,
+    helperPos: {x: 5, y: 2},
+    rejectedTagNames: ['UL', 'INPUT', 'BUTTON'],
+    rejectedClassNames: ['elementHavingSomeClassIsNotDraggable', 'myClass']
+});
+```
+
+#### All features example
 ```js
 tree
  .enableFeature('Selectable')
