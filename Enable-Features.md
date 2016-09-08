@@ -1,4 +1,4 @@
-# v1.3.0
+# v1.5.0
 
 You can apply these features. 
 
@@ -6,6 +6,7 @@ You can apply these features.
 2. inline-Editing (name: "Editable")
 3. Drag & Drop (name: "Draggable")
 4. Context Menu (name: "ContextMenu")
+5. Ajax (name: "Ajax")
 
 #### Basic
 ```js
@@ -101,6 +102,10 @@ tree.on('selectContextMenu', function(e) { // custom event binding
     console.log(e.nodeId); // current selected node item id on context menu
 });
 ```
+
+#### Ajax
+- [Tutorial Korean Ver.](https://github.com/nhnent/tui.component.tree/wiki/Ajax-%ED%94%BC%EC%B2%98-%EC%82%AC%EC%9A%A9-%EB%B0%A9%EB%B2%95-(Korean))
+
 
 #### All features example
 ```js
