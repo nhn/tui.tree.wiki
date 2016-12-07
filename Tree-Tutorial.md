@@ -42,15 +42,11 @@
     },
     template: {
         internalNode:
-        '<li id="{{id}}" class="tui-tree-node {{stateClass}}" data-node-id="{{id}}">' +
             '<button type="button" class="{{toggleBtnClass}}">{{stateLabel}}</button>' +
             '<span class="{{textClass}}">{{text}}</span>' +
-            '<ul class="{{subtreeClass}}">{{children}}</ul>' +
-        '</li>',
+            '<ul class="{{subtreeClass}}">{{children}}</ul>',
         leafNode:
-        '<li id="{{id}}" class="tui-tree-node tui-tree-leaf" data-node-id="{{id}}">' +
-            '<span class="{{textClass}}">{{text}}</span>' +
-        '</li>'
+            '<span class="{{textClass}}">{{text}}</span>'
     }
 }
 ```
