@@ -129,4 +129,4 @@ tree.on({
 
 ### 참고
 - API : https://nhnent.github.io/tui.component.tree/latest
-- 샘플 페이지 : https://nhnent.github.io/tui.component.tree/latest/tutorial.html
+- 샘플 페이지 : http://nhnent.github.io/tui.component.tree/latest/tutorial-ajax_.html
