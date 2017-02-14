@@ -12,9 +12,7 @@
 
 #### Step 1. Include dependency file `jQuery` (later v1.8.3)
 ```html
-...
 <script type="text/javascript" src="jquery.js"></script>
-...
 ```
 
 #### Step 2. Enable feature with options (_Options description see below_)
