@@ -157,7 +157,7 @@ You can customize each tree node's contents using `template` and `renderTemplate
 `template` option is override default template string.
 `renderTemplate` option can process template using a template engine like [mustache.js](https://github.com/janl/mustache.js/).
 
-This example show how to replace node's contents having children by `Mustache` engine.
+This example show how to replace node's contents having children by a template engine.
 
 ```js
 {
