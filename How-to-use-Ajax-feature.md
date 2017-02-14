@@ -61,14 +61,14 @@ Information about each option is as follows:
 |---|---|---|
 |`command`|`{object}`|Server request data options of each action|
 |`command.read`|`{object}`|Server request date of read tree nodes action|
-|`command.create`|`{?object}`|Server request data of create node action|
-|`command.update`|`{?object}`|Server request data of update node action|
-|`command.remove`|`{?object}`|Server request data of remove node action|
-|`command.removeAllChildren`|`{?object}`|Server request data of remove all children nodes action|
-|`command.move`|`{?object}`|Server request data of move node action|
-|`parseData`|`{?function}`|Callback method that remake server response data|
-|`loaderClassName`|`{?string}`|Class name of loader image (default `tui-tree-loader`)|
-|`isLoadRoot`|`{?boolean}`| Whether rerendering nodes from root after Ajax feature is enabled or not|
+|`command.create`|`{object}`|Server request data of create node action|
+|`command.update`|`{object}`|Server request data of update node action|
+|`command.remove`|`{object}`|Server request data of remove node action|
+|`command.removeAllChildren`|`{object}`|Server request data of remove all children nodes action|
+|`command.move`|`{object}`|Server request data of move node action|
+|`parseData`|`{function}`|Callback method that remake server response data|
+|`loaderClassName`|`{string}`|Class name of loader image (default `tui-tree-loader`)|
+|`isLoadRoot`|`{boolean}`| Whether rerendering nodes from root after Ajax feature is enabled or not|
 
 #### Each options of `options.command[COMMAND_NAME]`
 * `command[COMMAND_NAME]` is tree action to reqeust server.
@@ -76,10 +76,10 @@ Information about each option is as follows:
 |Name|Type|Description|
 |---|---|---|---|---|
 |`url`|`{string|function}`|When setting Restful API, using callback that returns URL|
-|`type`|`{?string}`|Server request method type : `get` or `post` (default `get`)|
-|`dataType`|`{?string}`|Server response data type : `json` or `jsonp` (default `json`)|
-|`jsonpCallback`|`{?string}`|Name of executing callback function in terms of server response data type is `jsonp`. When this option is used, need to set `type: get` and `dataType: jsonp` options|
-|`data`|`{?object|?function}`|Server request parameters value. When you try to remake parameters, using callback that returns replaced parameters|
+|`type`|`{string}`|Server request method type : `get` or `post` (default `get`)|
+|`dataType`|`{string}`|Server response data type : `json` or `jsonp` (default `json`)|
+|`jsonpCallback`|`{string}`|Name of executing callback function in terms of server response data type is `jsonp`. When this option is used, need to set `type: get` and `dataType: jsonp` options|
+|`data`|`{object|function}`|Server request parameters value. When you try to remake parameters, using callback that returns replaced parameters|
 
 #### Parameters info of `options.parseData`
 * `parseData` is callback method.
