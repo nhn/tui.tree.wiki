@@ -85,16 +85,16 @@ Information about each option is as follows:
 
 |Name|Type|Description|
 |---|---|---|
-|`data`|`array.<object>`|Tree data|
-|`nodeIdPrefix`|`string`|Each tree node's id prefix value|
-|`nodeDefaultState`|`string`|Default node's state (`opened` or `closed`)|
-|`stateLabels`|`object`|Toggle button's state label|
-|`stateLabels.opened`|`string`|When state is opened, setting text|
-|`stateLabels.closed`|`string`|When state is closed, setting text|
-|`template`|`string`|Template for rendering each tree node|
-|`template.internalNode`|`string`|Template of node having children|
-|`template.leafNode`|`string`|Template of leaf node|
-|`renderTemplate`|`function`|Render template function|
+|`data`|`{array.<object>}`|Tree data|
+|`nodeIdPrefix`|`{string}`|Each tree node's id prefix value|
+|`nodeDefaultState`|`{string}`|Default node's state (`opened` or `closed`)|
+|`stateLabels`|`{object}`|Toggle button's state label|
+|`stateLabels.opened`|`{string}`|When state is opened, setting text|
+|`stateLabels.closed`|`{string}`|When state is closed, setting text|
+|`template`|`{string}`|Template for rendering each tree node|
+|`template.internalNode`|`{string}`|Template of node having children|
+|`template.leafNode`|`{string}`|Template of leaf node|
+|`renderTemplate`|`{function}`|Render template function|
 
 ## Tree data format
 
