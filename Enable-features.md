@@ -1,18 +1,18 @@
-You can apply these features. 
+You can apply these features.
 
-1. Selection (name: "Selectable")
-2. inline-Editing (name: "Editable")
-3. Drag & Drop (name: "Draggable")
-4. Context Menu (name: "ContextMenu")
-5. Ajax (name: "Ajax")
+1. Selectable
+2. Editable
+3. Draggable
+4. ContextMenu
+5. Ajax
 
-### Basic
+## Basic
 ```js
 tree.enableFeature(name, options);
 tree.disableFeature(name);
 ```
 
-#### Selection
+## Selectable
 * No options
 * It fires "select" event with nodeId
 ```js
@@ -22,7 +22,7 @@ tree.on('select', function(nodeId) {
 });
 ```
 
-#### Inline-editing
+## Editable
 * Options
   * eiditableClassName: `string` Class name of editable elements in tree
   * dataKey: `string` Key name of node data to set value
@@ -35,7 +35,8 @@ tree.enableFeature('Editable', {
     inputClassName: 'myInputClass'
 });
 ```
-#### Drag & Drop (extend)
+
+## Draggable
 * Options
   * useHelper: `boolean` Flag for Using helper (guide element)
   * helperPos: `{x: number, y: number}` Helper position based on mouse pointer
@@ -71,7 +72,7 @@ tree.on('move', function(e) {
 });
 ```
 
-#### Context Menu
+## ContextMenu
 * Options
   * menuData : `Array.<object>` Context menu data
   * menuData[i].title : `string` Name of each context menu
@@ -101,11 +102,11 @@ tree.on('selectContextMenu', function(e) { // custom event binding
 });
 ```
 
-#### Ajax
+## Ajax
 - [Tutorial](https://github.com/nhnent/tui.component.tree/wiki/How-to-use-Ajax-feature)
 
 
-#### All features example
+## Using multiple features
 ```js
 tree
  .enableFeature('Selectable')
