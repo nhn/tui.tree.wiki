@@ -6,7 +6,7 @@
 ### Feature operation description
 - When occurring read action on tree component, server is requested by options. And server respond with success data then tree view is updated.
 - If server respond with failed data or is on error, tree view is not updated and each custom event can handle current state.
-- View on [sample page](https://nhnent.github.io/tui.component.tree/latest/tutorial-ajaxFeature.html)
+- View on [example page](https://nhnent.github.io/tui.component.tree/latest/tutorial-ajaxFeature.html)
 
 ### How to use
 
