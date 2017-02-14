@@ -130,4 +130,3 @@ tree.on({
 
 ### Reference
 - API : https://nhnent.github.io/tui.component.tree/latest
-- Sample page : https://nhnent.github.io/tui.component.tree/latest/tutorial.html
