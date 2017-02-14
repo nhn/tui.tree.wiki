@@ -1,5 +1,3 @@
-# v1.5.0
-
 You can apply these features. 
 
 1. Selection (name: "Selectable")
@@ -8,7 +6,7 @@ You can apply these features.
 4. Context Menu (name: "ContextMenu")
 5. Ajax (name: "Ajax")
 
-#### Basic
+### Basic
 ```js
 tree.enableFeature(name, options);
 tree.disableFeature(name);
@@ -104,8 +102,7 @@ tree.on('selectContextMenu', function(e) { // custom event binding
 ```
 
 #### Ajax
-- [Korean Ver. Tutorial](https://github.com/nhnent/tui.component.tree/wiki/Ajax-%ED%94%BC%EC%B2%98-%EC%82%AC%EC%9A%A9-%EB%B0%A9%EB%B2%95-(Korean))
-- [English Ver. Tutorial](https://github.com/nhnent/tui.component.tree/wiki/How-to-use-Ajax-feature-(English))
+- [Tutorial](https://github.com/nhnent/tui.component.tree/wiki/How-to-use-Ajax-feature-(English))
 
 
 #### All features example
