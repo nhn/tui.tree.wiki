@@ -31,55 +31,55 @@ Create an instance by passing the container element and option values as paramet
 And create the tree data and pass it as an option.
 
 * Create with the id selector of the container element
-  ```js
-  var tree = new tui.component.Pagination('tree', options);
-  ```
+```js
+var tree = new tui.component.Pagination('tree', options);
+```
 
 * Create with a container element
-  ```js
-  var container = document.getElementById('tree');
-  var tree = new tui.component.Pagination(container, options);
-  ```
+```js
+var container = document.getElementById('tree');
+var tree = new tui.component.Pagination(container, options);
+```
 
 * Create with options (default values)
-  ```js
-  var options = {
-      data: [],
-      nodeIdPrefix: 'tui-tree-node-',
-      nodeDefaultState: 'closed',
-      stateLabels: {
-          opened: '-',
-          closed: '+'
-      },
-      template: {
-          internalNode:
-              '<div class="tui-tree-btn">' +
-                  '<button type="button" class="tui-tree-toggle-btn tui-js-tree-toggle-btn">' +
-                      '<span class="tui-ico-tree"></span>' +
-                      '{{stateLabel}}' +
-                  '</button>' +
-                  '<span class="tui-tree-text tui-js-tree-text">' +
-                      '<span class="tui-tree-ico tui-ico-folder"></span>' +
-                      '{{text}}' +
-                  '</span>' +
-              '</div>' +
-              '<ul class="tui-tree-subtree tui-js-tree-subtree">{{children}}</ul>',
-          leafNode:
-              '<div class="tui-tree-btn">' +
-                  '<span class="tui-tree-text tui-js-tree-text">' +
-                      '<span class="tui-tree-ico tui-ico-file"></span>' +
-                      '{{text}}' +
-                  '</span>' +
-              '</div>'
-      },
-      renderTemplate: function(tmpl, props) {
-          // Mustache template engine
-          return Mustache.render(tmpl, props);
-      }
-  };
+```js
+var options = {
+    data: [],
+    nodeIdPrefix: 'tui-tree-node-',
+    nodeDefaultState: 'closed',
+    stateLabels: {
+        opened: '-',
+        closed: '+'
+    },
+    template: {
+        internalNode:
+            '<div class="tui-tree-btn">' +
+                '<button type="button" class="tui-tree-toggle-btn tui-js-tree-toggle-btn">' +
+                    '<span class="tui-ico-tree"></span>' +
+                    '{{stateLabel}}' +
+                '</button>' +
+                '<span class="tui-tree-text tui-js-tree-text">' +
+                    '<span class="tui-tree-ico tui-ico-folder"></span>' +
+                    '{{text}}' +
+                '</span>' +
+            '</div>' +
+            '<ul class="tui-tree-subtree tui-js-tree-subtree">{{children}}</ul>',
+        leafNode:
+            '<div class="tui-tree-btn">' +
+                '<span class="tui-tree-text tui-js-tree-text">' +
+                    '<span class="tui-tree-ico tui-ico-file"></span>' +
+                    '{{text}}' +
+                '</span>' +
+            '</div>'
+    },
+    renderTemplate: function(tmpl, props) {
+        // Mustache template engine
+        return Mustache.render(tmpl, props);
+    }
+};
 
-  var tree = new tui.component.Tree('tree', options);
-  ```
+var tree = new tui.component.Tree('tree', options);
+```
 
 Information about each option is as follows:
 
