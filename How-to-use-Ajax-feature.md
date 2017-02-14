@@ -1,7 +1,7 @@
 ### Feature description
 - When getting data or occuring user action on tree component, this feature is request and response to server using Ajax.
 - Dependency : `jQuery`
-- Apply to `tui-tree-component` __v1.5.0__ 
+- Apply to __v1.5.0__ 
 
 ### Feature operation description
 - When occurring read action on tree component, server is requested by options. And server respond with success data then tree view is updated.
