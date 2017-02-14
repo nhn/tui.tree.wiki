@@ -1,21 +1,20 @@
-### Feature description
+## Description
 - When getting data or occuring user action on tree component, this feature is request and response to server using Ajax.
 - Dependency : `jQuery`
-- Apply to __v1.5.0__ 
 
-### Feature operation description
+## Feature operation
 - When occurring read action on tree component, server is requested by options. And server respond with success data then tree view is updated.
 - If server respond with failed data or is on error, tree view is not updated and each custom event can handle current state.
-- View on [example page](https://nhnent.github.io/tui.component.tree/latest/tutorial-ajaxFeature.html)
+- View on [the example page](https://nhnent.github.io/tui.component.tree/latest/tutorial-ajaxFeature.html)
 
-### How to use
+## How to use
 
-#### Step 1. Include dependency file `jQuery` (later v1.8.3)
+### Step 1. Include dependency file.
 ```html
 <script type="text/javascript" src="jquery.js"></script>
 ```
 
-#### Step 2. Enable feature with options (_Options description see below_)
+### Step 2. Enable feature with options
 ```js
 var options = {
     command: {
@@ -56,57 +55,59 @@ var options = {
 tree.enableFeature('Ajax', options);
 ```
 
-**Each options description**
+Information about each option is as follows:
 
-| 1 depth | 2 depth | Type | Description |
-|---------|---------|------|-------------|
-| command | | `{object}` | Server request data options of each action |
-| | read | `{object}` | Server request date of __read tree nodes__ action |
-| | create | `{?object}` | Server request data of __create node__ action |
-| | update | `{?object}` | Server request data of __update node__ action |
-| | remove | `{?object}` | Server request data of __remove node__ action |
-| | removeAllChildren | `{?object}` | Server request data of __remove all children nodes__ action |
-| | move | `{?object}` | Server request data of __move node__ action |
-| parseData | | `{?function}` | Callback method that remake server response data |
-| loaderClassName | | `{?string}` | Class name of loader image (default `tui-tree-loader`) |
-| isLoadRoot | | `{?boolean}` | Whether re-rendering nodes from root after Ajax feature is enabled or not |
+|Name|Type|Description|
+|---|---|---|
+|`command`|`{object}`|Server request data options of each action|
+|`command.read`|`{object}`|Server request date of read tree nodes action|
+|`command.create`|`{?object}`|Server request data of create node action|
+|`command.update`|`{?object}`|Server request data of update node action|
+|`command.remove`|`{?object}`|Server request data of remove node action|
+|`command.removeAllChildren`|`{?object}`|Server request data of remove all children nodes action|
+|`command.move`|`{?object}`|Server request data of move node action|
+|`parseData`|`{?function}`|Callback method that remake server response data|
+|`loaderClassName`|`{?string}`|Class name of loader image (default `tui-tree-loader`)|
+|`isLoadRoot`|`{?boolean}`| Whether rerendering nodes from root after Ajax feature is enabled or not|
 
-**`options.command[COMMAND_NAME]` : Options info of each action**
+#### Each options of `options.command[COMMAND_NAME]`
+* `command[COMMAND_NAME]` is tree action to reqeust server.
 
-| Option Name | Type | Description |
-|---------|---------|---------|------|-------------|
-| url | `{string|function}` | - API URL<br>- When setting Restful API, using callback that returns URL |
-| type | `{?string}` | - Server request method type : `get` or `post`<br>- default `get` |
-| dataType | `{?string}` | - Server response data type : `json` or `jsonp`<br>- default `json` |
-| jsonpCallback | `{?string}` | - Name of executing callback function in terms of server response data type is `jsonp`<br>- When this option is used, need to set `type: get`, `dataType: jsonp` options |
-| data | `{?object|?function}` | - Server request parameters value<br>- When you try to remake parameters, using callback that return remaking parameters |
+|Name|Type|Description|
+|---|---|---|---|---|
+|`url`|`{string|function}`|When setting Restful API, using callback that returns URL|
+|`type`|`{?string}`|Server request method type : `get` or `post` (default `get`)|
+|`dataType`|`{?string}`|Server response data type : `json` or `jsonp` (default `json`)|
+|`jsonpCallback`|`{?string}`|Name of executing callback function in terms of server response data type is `jsonp`. When this option is used, need to set `type: get` and `dataType: jsonp` options|
+|`data`|`{?object|?function}`|Server request parameters value. When you try to remake parameters, using callback that returns replaced parameters|
 
-**`options.parseData` : Parameters info of callback method**
+#### Parameters info of `options.parseData`
+* `parseData` is callback method.
 
-| Parameter Name | Description |
-|---------|-----|
-| command | Each command value to `options.command` option |
-| response | Server response data |
+|Name|Description|
+|---|---|
+|`command`|Each command value to `options.command` option|
+|`response`|Server response data|
 
-#### Step 3. Register custom events
- - There is no need to register all custom events. (Optional)
- - When firing custom events, each event callback can use parameters.
+### Step 3. Register custom events
+* There is no need to register all custom events.
+* When firing custom events, each event callback can use parameters.
 
 ```js
 tree.on({
-    beforeAjaxRequest: function(command, data) {
+    beforeAjaxRequest: function(evt) {
         // Control server request
         ...
     },
-    successAjaxResponse: function(command, data) {
+    successAjaxResponse: function(evt) {
         // Control server success response
         ...
     },
-    failAjaxResponse: function(command) {
+    failAjaxResponse: function(evt) {
         // Control server fail response (Server respond data, but response data is invalid)
         ...
     },
-    errorAjaxResponse: function(command) {
+    errorAjaxResponse: function(evt) {
         // Control server error response
         ...
     }
@@ -114,17 +115,17 @@ tree.on({
 ```
 
 ### List of Tree API that using Ajax after feature is enabled
-| API | Command Name | Parameters of `url` & `data` callback method |
+|API|Command Name|Parameters of `url` & `data` callback method|
 |---|---|---|
-| open | read | params.nodeId |
-| toggle | read | params.nodeId |
-| resetData | read | params.nodeId |
-| add | create | params.parentId<br>params.data |
-| setNodeData | update | params.nodeId<br>params.data<br>params.type |
-| removeNodeData | update | params.nodeId<br>params.data<br>params.type |
-| remove | remove | params.nodeId |
-| removeAllChildren | removeAllChildren | params.parentId |
-| move | move | params.nodeId<br>params.newParentId<br>params.index |
+|`open`|`read`|`evt.nodeId`|
+|`toggle`|`read`|`evt.nodeId`|
+|`resetData`|`read`|`evt.nodeId`|
+|`add`|`create`|`evt.parentId`<br>`evt.data`|
+|`setNodeData`|`update`|`evt.nodeId`<br>`evt.data`<br>`evt.type`|
+|`removeNodeData`|`update`|`evt.nodeId`<br>`evt.data`<br>`evt.type`|
+|`remove`|`remove`|`evt.nodeId`|
+|`removeAllChildren`|`removeAllChildren`|`evt.parentId`|
+|`move`|`move`|`evt.nodeId`<br>`evt.newParentId`<br>`evt.index`|
 
 ### Reference
 - API : https://nhnent.github.io/tui.component.tree/latest
