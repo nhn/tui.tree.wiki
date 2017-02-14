@@ -102,7 +102,7 @@ tree.on('selectContextMenu', function(e) { // custom event binding
 ```
 
 #### Ajax
-- [Tutorial](https://github.com/nhnent/tui.component.tree/wiki/How-to-use-Ajax-feature-(English))
+- [Tutorial](https://github.com/nhnent/tui.component.tree/wiki/How-to-use-Ajax-feature)
 
 
 #### All features example
