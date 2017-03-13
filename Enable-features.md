@@ -30,8 +30,7 @@ tree.on('select', function(nodeId) {
 ```js
 tree.enableFeature('Editable', {
     enableClassName: tree.classNames.textClass,
-    dataKey: 'text',
-    inputClassName: 'myInputClass'
+    dataKey: 'text'
 });
 ```
 
