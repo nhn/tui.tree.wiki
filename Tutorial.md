@@ -175,4 +175,4 @@ This example show how to replace node's contents having children by a template e
 }
 ```
 
-For more information, see [the example page] (http://nhnent.github.io/tui.component.tree/latest/tutorial-basic.html).
+For more information, see [the example page](http://nhnent.github.io/tui.component.tree/latest/tutorial-basic.html).
