@@ -32,13 +32,13 @@ And create the tree data and pass it as an option.
 
 * Create with the id selector of the container element
 ```js
-var tree = new tui.component.Pagination('tree', options);
+var tree = new tui.component.Tree('tree', options);
 ```
 
 * Create with a container element
 ```js
 var container = document.getElementById('tree');
-var tree = new tui.component.Pagination(container, options);
+var tree = new tui.component.Tree(container, options);
 ```
 
 * Create with options (default values)
