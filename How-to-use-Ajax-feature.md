@@ -74,12 +74,12 @@ Information about each option is as follows:
 * `command[COMMAND_NAME]` is tree action to reqeust server.
 
 |Name|Type|Description|
-|---|---|---|---|---|
-|`url`|`{string|function}`|When setting Restful API, using callback that returns URL|
+|---|---|---|
+|`url`| `{string} or {function}` |When setting Restful API, using callback that returns URL|
 |`type`|`{string}`|Server request method type : `get` or `post` (default `get`)|
 |`dataType`|`{string}`|Server response data type : `json` or `jsonp` (default `json`)|
 |`jsonpCallback`|`{string}`|Name of executing callback function in terms of server response data type is `jsonp`. When this option is used, need to set `type: get` and `dataType: jsonp` options|
-|`data`|`{object|function}`|Server request parameters value. When you try to remake parameters, using callback that returns replaced parameters|
+|`data`|`{object}` or `{function}`|Server request parameters value. When you try to remake parameters, using callback that returns replaced parameters|
 
 #### Parameters info of `options.parseData`
 * `parseData` is callback method.
